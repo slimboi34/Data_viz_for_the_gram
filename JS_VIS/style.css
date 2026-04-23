@@ -1,0 +1,232 @@
+:root {
+  --bg-color: #050914;
+  --text-color: #e2e8f0;
+  --glass-bg: rgba(15, 23, 42, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --tech-color: #00f0ff;
+  --finance-color: #10b981;
+  --geo-color: #ff3366;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+  background-image: radial-gradient(circle at 50% 50%, #0f172a 0%, #000000 100%);
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+#ui-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  padding: 3rem;
+  z-index: 10;
+}
+
+header {
+  pointer-events: auto;
+  max-width: 600px;
+}
+
+h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  background: linear-gradient(135deg, #ffffff, #94a3b8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+  line-height: 1.1;
+}
+
+.year {
+  background: linear-gradient(135deg, var(--tech-color), var(--finance-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+}
+
+p {
+  color: #94a3b8;
+  font-size: 1.2rem;
+  font-weight: 300;
+}
+
+#legend {
+  margin-top: auto;
+  pointer-events: auto;
+  display: flex;
+  gap: 2rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 1.2rem 2rem;
+  border-radius: 99px;
+  border: 1px solid var(--glass-border);
+  width: fit-content;
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #cbd5e1;
+}
+
+.color-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 15px currentColor;
+}
+
+.color-dot.tech { color: var(--tech-color); background-color: var(--tech-color); }
+.color-dot.finance { color: var(--finance-color); background-color: var(--finance-color); }
+.color-dot.geo { color: var(--geo-color); background-color: var(--geo-color); }
+
+#details-panel {
+  position: absolute;
+  top: 50%;
+  right: 3rem;
+  transform: translateY(-50%);
+  width: 400px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 2.5rem;
+  pointer-events: auto;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.7);
+}
+
+#details-panel.hidden {
+  opacity: 0;
+  transform: translateY(-40%) translateX(30px) scale(0.95);
+  pointer-events: none;
+}
+
+#details-title {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+  color: #f8fafc;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+#details-category {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 1.5rem;
+  font-weight: 800;
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.1);
+}
+
+#details-desc {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #94a3b8;
+  font-weight: 300;
+}
+
+#close-btn {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid var(--glass-border);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#close-btn:hover {
+  background: rgba(255,255,255,0.2);
+  transform: rotate(90deg);
+}
+
+@media (max-width: 768px), (max-aspect-ratio: 1/1) {
+  #ui-overlay {
+    padding: 1.5rem;
+    align-items: center;
+    text-align: center;
+  }
+  
+  header {
+    text-align: center;
+  }
+  
+  h1 {
+    font-size: 2.5rem;
+  }
+  
+  p {
+    font-size: 1rem;
+  }
+  
+  #legend {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 1rem 1.5rem;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  #details-panel {
+    top: auto;
+    bottom: 2rem;
+    right: 1.5rem;
+    left: 1.5rem;
+    transform: translateY(0);
+    width: auto;
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  #details-panel.hidden {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+}

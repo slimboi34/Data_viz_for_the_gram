@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Global Pulse</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050914;
+            --card-bg: #111827;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent-red: #ef4444;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-gold: #fbbf24;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+        }
+        .infographic-container {
+            max-width: 1100px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            padding: 3rem;
+            text-align: center;
+            border-bottom: 2px solid var(--accent-red);
+        }
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+        .header p { color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 3rem;
+        }
+        .section {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        .full-width { grid-column: 1 / -1; }
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: #fff;
+            border-bottom: 2px solid var(--accent-blue);
+            padding-bottom: 0.5rem;
+        }
+        .section-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        .news-list { list-style: none; }
+        .news-list li { margin-bottom: 1.25rem; display: flex; gap: 0.75rem; }
+        .news-bullet { color: var(--accent-red); font-size: 1.2rem; line-height: 1; }
+        .news-text { font-size: 1.05rem; line-height: 1.5; color: #cbd5e1; }
+        .prob-bar-container { margin-bottom: 1rem; }
+        .prob-label { display: flex; justify-content: space-between; margin-bottom: 0.25rem; font-weight: 600; font-size: 0.95rem; }
+        .prob-track { width: 100%; height: 12px; background: rgba(255,255,255,0.1); border-radius: 6px; overflow: hidden; }
+        .prob-fill { height: 100%; background: var(--accent-green); border-radius: 6px; width: 0%; transition: width 1s ease; }
+        @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="infographic-container">
+        <header class="header">
+            <h1>2026 Global Intelligence Brief</h1>
+            <p>Geopolitics • Politics • Economics • Technology</p>
+        </header>
+
+        <div class="grid">
+            <!-- Geopolitics -->
+            <div class="section full-width">
+                <h2 class="section-title" style="border-color: var(--accent-red);">Geopolitics: Hormuz Standoff & Peace Deal</h2>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Strait_of_Hormuz_and_Musandam_Peninsula_%28MODIS_2018-12-10%29.jpg/1280px-Strait_of_Hormuz_and_Musandam_Peninsula_%28MODIS_2018-12-10%29.jpg" alt="Strait of Hormuz" class="section-image" style="height: 350px;">
+                <p style="margin-bottom: 1.5rem; color: var(--text-muted); font-size: 1.1rem;">Prediction markets are forecasting probabilities on when a US x Iran permanent peace deal or ceasefire will be reached amid the escalating standoff.</p>
+                <div class="prob-bar-container">
+                    <div class="prob-label"><span>Deal reached by June 30</span><span>60%</span></div>
+                    <div class="prob-track"><div class="prob-fill" data-width="60%"></div></div>
+                </div>
+                <div class="prob-bar-container">
+                    <div class="prob-label"><span>Deal reached by May 31</span><span>40%</span></div>
+                    <div class="prob-track"><div class="prob-fill" data-width="40%" style="background: var(--accent-gold);"></div></div>
+                </div>
+                <div class="prob-bar-container">
+                    <div class="prob-label"><span>Deal reached by April 30</span><span>16%</span></div>
+                    <div class="prob-track"><div class="prob-fill" data-width="16%" style="background: var(--accent-red);"></div></div>
+                </div>
+                <ul class="news-list" style="margin-top: 1.5rem;">
+                    <li><span class="news-bullet">▶</span><div class="news-text"><strong>US Blockade:</strong> Market participants estimate a 77% chance Trump announces the US blockade of Hormuz lifted by May 31.</div></li>
+                    <li><span class="news-bullet">▶</span><div class="news-text"><strong>Traffic Return:</strong> Only a 7% chance that Strait of Hormuz traffic returns to normal by the end of April.</div></li>
+                </ul>
+            </div>
+
+            <!-- UK Politics -->
+            <div class="section">
+                <h2 class="section-title" style="border-color: var(--accent-blue);">UK Politics in Crisis</h2>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Prime_Minister_Keir_Starmer_Portrait_%28cropped%29.jpg/1280px-Prime_Minister_Keir_Starmer_Portrait_%28cropped%29.jpg" alt="Keir Starmer" class="section-image">
+                <ul class="news-list">
+                    <li><span class="news-bullet">■</span><div class="news-text"><strong>Resignation Pressure:</strong> Pressure mounts on PM Keir Starmer over his handling of the Peter Mandelson fiasco. A fired former official cited political pressure regarding the US ambassador appointment.</div></li>
+                    <li><span class="news-bullet">■</span><div class="news-text"><strong>Mayor's Stance:</strong> London Mayor Sadiq Khan states it would be "Folly" to oust Starmer at this critical juncture.</div></li>
+                    <li><span class="news-bullet">■</span><div class="news-text"><strong>Electoral Shock:</strong> Polls predict a "seismic" defeat for Labour and Tories in London, with Polanski's Greens and Farage's Reform surging.</div></li>
+                </ul>
+            </div>
+
+            <!-- Economy -->
+            <div class="section">
+                <h2 class="section-title" style="border-color: var(--accent-gold);">Economic Impact</h2>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/LUN-A.jpg/1280px-LUN-A.jpg" alt="Oil Platform" class="section-image">
+                <ul class="news-list">
+                    <li><span class="news-bullet">■</span><div class="news-text"><strong>Inflation Spike:</strong> UK inflation jumps to 3.3% in March as the Iran war and Hormuz blockade push up domestic fuel prices.</div></li>
+                    <li><span class="news-bullet">■</span><div class="news-text"><strong>Oil Price Shock:</strong> Brent crude oil rises above $100 after Iran seizes container ships. Market predictors give an 83% chance WTI Crude hits $95 in April.</div></li>
+                    <li><span class="news-bullet">■</span><div class="news-text"><strong>Labor Market:</strong> UK unemployment shows a surprise fall to 4.9%, but pay growth drops to a 5-year low.</div></li>
+                </ul>
+            </div>
+
+            <!-- Tech & Sports -->
+            <div class="section full-width">
+                <h2 class="section-title" style="border-color: #a855f7;">Technology, AI & Business</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/2019_Tesla_Model_3_Performance_AWD_Front.jpg/1280px-2019_Tesla_Model_3_Performance_AWD_Front.jpg" alt="Tesla" class="section-image">
+                        <ul class="news-list">
+                            <li><span class="news-bullet">⚡</span><div class="news-text"><strong>Tesla's Big Move:</strong> Tesla posts record deliveries and boosts their spending plan to $25 Billion in a massive AI and Robotics push.</div></li>
+                            <li><span class="news-bullet">⚡</span><div class="news-text"><strong>SpaceX & Cursor:</strong> Andreessen and Thrive poised for a windfall from SpaceX's bid for AI coding startup Cursor.</div></li>
+                            <li><span class="news-bullet">⚡</span><div class="news-text"><strong>Sports Upset:</strong> Leicester City is relegated to the third tier, a decade after their historic Premier League title win.</div></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Valkyrie-robot-3.jpg/1280px-Valkyrie-robot-3.jpg" alt="Humanoid Robot" class="section-image">
+                        <ul class="news-list">
+                            <li><span class="news-bullet">⚡</span><div class="news-text"><strong>AI Breakthrough:</strong> Sony's new AI robot 'Ace' successfully defeats elite ping-pong players in a historic match.</div></li>
+                            <li><span class="news-bullet">⚡</span><div class="news-text"><strong>Anthropic Probe:</strong> The company is investigating unauthorized access to its newly released 'Mythos' AI model.</div></li>
+                            <li><span class="news-bullet">⚡</span><div class="news-text"><strong>OpenAI Investigation:</strong> Florida opens a criminal probe into OpenAI in connection to an FSU campus shooting.</div></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                document.querySelectorAll('.prob-fill').forEach(bar => {
+                    bar.style.width = bar.getAttribute('data-width');
+                });
+            }, 300);
+        });
+    </script>
+</body>
+</html>
